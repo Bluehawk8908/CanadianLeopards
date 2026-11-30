@@ -24,12 +24,12 @@ To install from the ZIP file, extract the "CanadianLeopards.dll" file and the "C
 Programming: Bluehawk  
 Texture work: Agentgummby  
 Original models EMES-18, C1A1 and field dressing: Bluehawk  
-Modified M240, C2 turret, camo netting etc. by Bluehawk, based on original GHPC assets by Radian Simulations
+Modified M240, C2 turret, camo netting etc. by Bluehawk, based on original GHPC assets by Radian Simulations  
+Voice acting: Bluehawk
 
 This mod does not copy or incorporate any material wholesale from other modders not named above, but greatly utilized the availability of the source code written by [ATLAS](https://github.com/thebeninator), [RoyZ](https://github.com/RoyZ-iwnl) and [Andrix](https://github.com/Andrix44/) as learning tools. Their contributions to the GHPC modding scene are enormous, as are utilities like [UnityExplorer](https://github.com/sinai-dev/UnityExplorer).
 
 ***Known Issues***  
-- American voice acting doesn't accurately reflect Canadian armoured crew communication.    
 - There may be compatibility problems with other mods that modify Leopards.  
 
 **Changelog**  
@@ -47,7 +47,8 @@ This mod does not copy or incorporate any material wholesale from other modders 
 1.7 - Updated GPS reticle and auto-lead behaviour  
 1.7.1 - Added configuration options to omit certain Leopard variants from conversion  
 1.8 - Compatibility patch for GHPC 20261014, and Leopard C2s added  
-2.0 - Added Leopard 2 variants, modified turret for the C2, C6 coax appears properly in AAR x-ray view 
+2.0 - Added Leopard 2 variants, modified turret for the C2, C6 coax appears properly in AAR x-ray view  
+2.1 - Added new voice lines for Canadian crew communication
  
 ![Infantry on the move](https://i.imgur.com/XB1gVrA.jpeg)  
 ![Viewing a T-55 through the gunner's sight at point-blank range!](https://i.imgur.com/YEoP9Xf.jpeg)
