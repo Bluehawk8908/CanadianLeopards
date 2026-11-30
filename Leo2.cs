@@ -66,16 +66,7 @@ namespace CanadianLeopards
             Texture2D chevron_black = Utilities.chevron_black;
 
             if (vehicle.UniqueName == "LEO2") vehicle._friendlyName = "Leopard 2A3"; 
-            else vehicle._friendlyName = "Leopard 2A4 CAN";  //New display name
-
-            vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false); //Adding US Voices
-            GameObject new_voice = GameObject.Instantiate(american_crew_voice, vehicle.transform);
-            new_voice.transform.localPosition = new Vector3(0, 0, 0);
-            new_voice.transform.localEulerAngles = new Vector3(0, 0, 0);
-            CrewVoiceHandler handler = new_voice.GetComponent<CrewVoiceHandler>();
-            handler._chassis = vehicle._chassis as NwhChassis;
-            vehicle._crewVoiceHandler = handler;
-            new_voice.SetActive(true);
+            else vehicle._friendlyName = "Leopard 2A4 CAN";  //New display name            
 
             Transform turret = vehicle_go.transform.Find("leo2_rig/hull/turret");
 
@@ -107,6 +98,43 @@ namespace CanadianLeopards
             {
                 LoadoutManager loadout_manager = vehicle_go.GetComponent<LoadoutManager>();
                 AmmoSwaps.Modern2A4(loadout_manager);
+            }
+
+            //Adding English Voices
+            vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false);
+            if (CanadianLeopardsClass.canadian_voices.Value)
+            {
+                vehicle._crewVoiceHandler = null;
+                GameObject testHolder = new GameObject("CDN Tank Voice");
+                testHolder.transform.parent = vehicle.transform;
+                testHolder.transform.position = vehicle.transform.position;
+
+                GameObject commanderVox = new GameObject("commander");
+                commanderVox.transform.parent = testHolder.transform;
+                commanderVox.transform.position = testHolder.transform.position;
+                commanderVox.AddComponent<AudioSource>();
+
+                GameObject gunnerVox = new GameObject("gunner");
+                gunnerVox.transform.parent = testHolder.transform;
+                gunnerVox.transform.position = testHolder.transform.position;
+                gunnerVox.AddComponent<AudioSource>();
+
+                GameObject loaderVox = new GameObject("loader");
+                loaderVox.transform.parent = testHolder.transform;
+                loaderVox.transform.position = testHolder.transform.position;
+                loaderVox.AddComponent<AudioSource>();
+
+                testHolder.AddComponent<VoiceHandler>();
+            }
+            else
+            {
+                GameObject new_voice = GameObject.Instantiate(american_crew_voice, vehicle.transform);
+                new_voice.transform.localPosition = new Vector3(0, 0, 0);
+                new_voice.transform.localEulerAngles = new Vector3(0, 0, 0);
+                CrewVoiceHandler handler = new_voice.GetComponent<CrewVoiceHandler>();
+                handler._chassis = vehicle._chassis as GHPC.NwhChassis;
+                vehicle._crewVoiceHandler = handler;
+                new_voice.SetActive(true);
             }
 
             //Replacing Coax MG
