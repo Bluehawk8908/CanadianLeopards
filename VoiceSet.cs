@@ -173,10 +173,10 @@ namespace CanadianLeopards
                 HeshLaseTrench[1, i] = voice_bundle.LoadAsset("assets/vox/p_heshlasetrench" + (i + 1).ToString() + ".wav") as AudioClip;
                 HeshLaseTransport[0, i] = voice_bundle.LoadAsset("assets/vox/heshlasetransport" + (i + 1).ToString() + ".wav") as AudioClip;
                 HeshLaseTransport[1, i] = voice_bundle.LoadAsset("assets/vox/p_heshlasetransport" + (i + 1).ToString() + ".wav") as AudioClip;
-                HeshLaseAnt[0, i] = voice_bundle.LoadAsset("assets/vox/heatlaseant" + (i + 1).ToString() + ".wav") as AudioClip;
-                HeshLaseAnt[1, i] = voice_bundle.LoadAsset("assets/vox/p_heatlaseant" + (i + 1).ToString() + ".wav") as AudioClip;
-                HeshLaseHeli[0, i] = voice_bundle.LoadAsset("assets/vox/heatlaseheli" + (i + 1).ToString() + ".wav") as AudioClip;
-                HeshLaseHeli[1, i] = voice_bundle.LoadAsset("assets/vox/p_heatlaseheli" + (i + 1).ToString() + ".wav") as AudioClip;
+                HeshLaseAnt[0, i] = voice_bundle.LoadAsset("assets/vox/heshlaseant" + (i + 1).ToString() + ".wav") as AudioClip;
+                HeshLaseAnt[1, i] = voice_bundle.LoadAsset("assets/vox/p_heshlaseant" + (i + 1).ToString() + ".wav") as AudioClip;
+                HeshLaseHeli[0, i] = voice_bundle.LoadAsset("assets/vox/heshlaseheli" + (i + 1).ToString() + ".wav") as AudioClip;
+                HeshLaseHeli[1, i] = voice_bundle.LoadAsset("assets/vox/p_heshlaseheli" + (i + 1).ToString() + ".wav") as AudioClip;
                 CoaxLaseMen[0, i] = voice_bundle.LoadAsset("assets/vox/coaxlasemen" + (i + 1).ToString() + ".wav") as AudioClip;
                 CoaxLaseMen[1, i] = voice_bundle.LoadAsset("assets/vox/p_coaxlasemen" + (i + 1).ToString() + ".wav") as AudioClip;
                 CoaxLaseTrench[0, i] = voice_bundle.LoadAsset("assets/vox/coaxlasetrench" + (i + 1).ToString() + ".wav") as AudioClip;
