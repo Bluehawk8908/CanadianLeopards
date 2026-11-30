@@ -72,16 +72,7 @@ namespace CanadianLeopards
             Texture2D maple = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.maple : Utilities.maple_black;
             Texture2D callsigns = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.callsigns : Utilities.callsigns_black;
             Texture2D tac = Utilities.tac;
-            Texture2D mlc = Utilities.mlc46;
-
-            vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false); //Adding US Voices
-            GameObject new_voice = GameObject.Instantiate(american_crew_voice, vehicle.transform);
-            new_voice.transform.localPosition = new Vector3(0, 0, 0);
-            new_voice.transform.localEulerAngles = new Vector3(0, 0, 0);
-            CrewVoiceHandler handler = new_voice.GetComponent<CrewVoiceHandler>();
-            handler._chassis = vehicle._chassis as GHPC.NwhChassis;
-            vehicle._crewVoiceHandler = handler;
-            new_voice.SetActive(true);
+            Texture2D mlc = Utilities.mlc46;            
 
             WeaponSystem maingun = vehicle.GetComponent<WeaponsManager>().Weapons[0].Weapon;
             WeaponSystemInfo coax = vehicle.GetComponent<WeaponsManager>().Weapons[1];
@@ -144,11 +135,12 @@ namespace CanadianLeopards
             nightOptic.ReticleActive = true;
             nightOptic.StabsActive = true;
             nightOptic.LevelTransform = vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET/--Turret Scripts--");
-            nightOptic.FCS = fcs;
+            nightOptic.FCS = fcs;            
             nightCam.LinkedDaySight = dayCam;
             dayCam.LinkedNightSight = nightCam;
             nightCam.transform.position = dayCam.transform.position;
             nightCam.transform.localPosition = new Vector3(-0.8f, -2f, 0f);
+            nightCam.SlotToUseOnDestroy = dayCam.SlotToUseOnDestroy;
 
             GameObject blackPanel = emes15_canvas.transform.Find("Panel").gameObject; blackPanel.transform.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 327f);
             dayOptic.ReadyToFireObject.transform.GetComponent<RectTransform>().anchoredPosition = new Vector2(-64.47f, 239f);
@@ -171,6 +163,10 @@ namespace CanadianLeopards
             indexer.KE = symbolKE;
             indexer.MZ = symbolMZ;
             indexer.COAX = symbolCOAX;
+
+            GHPC.AI.UnitAI unitAI = vehicle_go.GetComponentInChildren<GHPC.AI.UnitAI>();
+            unitAI.LeadType = GHPC.AI.Targeting.AimTimeCalculator.AimLeadAdjustmentType.Automatic;
+            unitAI.RangefinderType = GHPC.AI.Targeting.AimTimeCalculator.RangeFinderType.Laser;
 
             GameObject turret_aar = vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET/").GetComponent<LateFollowTarget>().LateFollowers[0]
                 .transform.Find("LEO1_AAR_turret").gameObject;
@@ -270,6 +266,43 @@ namespace CanadianLeopards
                 default: 
                     Utilities.Log("Unknown value for ammo loadout, using mission defaults");
                     break;
+            }
+
+            //Adding English Voices
+            vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false); 
+            if (CanadianLeopardsClass.canadian_voices.Value)
+            {
+                vehicle._crewVoiceHandler = null;
+                GameObject testHolder = new GameObject("CDN Tank Voice");
+                testHolder.transform.parent = vehicle.transform;
+                testHolder.transform.position = vehicle.transform.position;
+
+                GameObject commanderVox = new GameObject("commander");
+                commanderVox.transform.parent = testHolder.transform;
+                commanderVox.transform.position = testHolder.transform.position;
+                commanderVox.AddComponent<AudioSource>();
+
+                GameObject gunnerVox = new GameObject("gunner");
+                gunnerVox.transform.parent = testHolder.transform;
+                gunnerVox.transform.position = testHolder.transform.position;
+                gunnerVox.AddComponent<AudioSource>();
+
+                GameObject loaderVox = new GameObject("loader");
+                loaderVox.transform.parent = testHolder.transform;
+                loaderVox.transform.position = testHolder.transform.position;
+                loaderVox.AddComponent<AudioSource>();
+
+                testHolder.AddComponent<VoiceHandler>();
+            }
+            else
+            {
+                GameObject new_voice = GameObject.Instantiate(american_crew_voice, vehicle.transform);
+                new_voice.transform.localPosition = new Vector3(0, 0, 0);
+                new_voice.transform.localEulerAngles = new Vector3(0, 0, 0);
+                CrewVoiceHandler handler = new_voice.GetComponent<CrewVoiceHandler>();
+                handler._chassis = vehicle._chassis as GHPC.NwhChassis;
+                vehicle._crewVoiceHandler = handler;
+                new_voice.SetActive(true);
             }
 
             //Cosmetics  
