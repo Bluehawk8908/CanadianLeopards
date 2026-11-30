@@ -32,16 +32,7 @@ namespace CanadianLeopards
             Texture2D tac = Utilities.tac;
             Texture2D mlc = Utilities.mlc46;            
 
-            vehicle._friendlyName = "Leopard C1";  //New display name
-
-            vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false); //Adding US Voices
-            GameObject new_voice = GameObject.Instantiate(american_crew_voice, vehicle.transform);
-            new_voice.transform.localPosition = new Vector3(0, 0, 0);
-            new_voice.transform.localEulerAngles = new Vector3(0, 0, 0);
-            CrewVoiceHandler handler = new_voice.GetComponent<CrewVoiceHandler>();
-            handler._chassis = vehicle._chassis as NwhChassis;
-            vehicle._crewVoiceHandler = handler;
-            new_voice.SetActive(true);
+            vehicle._friendlyName = "Leopard C1";  //New display name            
 
             WeaponSystem maingun = vehicle.GetComponent<WeaponsManager>().Weapons[0].Weapon;
             WeaponSystemInfo coax = vehicle.GetComponent<WeaponsManager>().Weapons[1];
@@ -110,6 +101,10 @@ namespace CanadianLeopards
             gizmo.fcs = fcs;
             gizmo.daySight = sabca_cam;
             gizmo.nightSight = fcs.NightOptic.slot;
+
+            GHPC.AI.UnitAI unitAI = vehicle_go.GetComponentInChildren<GHPC.AI.UnitAI>();
+            unitAI.LeadType = GHPC.AI.Targeting.AimTimeCalculator.AimLeadAdjustmentType.Automatic;
+            unitAI.RangefinderType = GHPC.AI.Targeting.AimTimeCalculator.RangeFinderType.Laser;
 
             //Changing the reticle in the primary sight
             GameObject reticle_mesh_go = vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET/--Turret Scripts--/Sights/GPS/Reticle Mesh").gameObject;
@@ -230,7 +225,44 @@ namespace CanadianLeopards
                 default:
                     Utilities.Log("Unknown value for ammo loadout, using mission defaults");
                     break;
-            }            
+            }
+
+            //Adding English Voices
+            vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false);
+            if (CanadianLeopardsClass.canadian_voices.Value)
+            {
+                vehicle._crewVoiceHandler = null;
+                GameObject testHolder = new GameObject("CDN Tank Voice");
+                testHolder.transform.parent = vehicle.transform;
+                testHolder.transform.position = vehicle.transform.position;
+
+                GameObject commanderVox = new GameObject("commander");
+                commanderVox.transform.parent = testHolder.transform;
+                commanderVox.transform.position = testHolder.transform.position;
+                commanderVox.AddComponent<AudioSource>();
+
+                GameObject gunnerVox = new GameObject("gunner");
+                gunnerVox.transform.parent = testHolder.transform;
+                gunnerVox.transform.position = testHolder.transform.position;
+                gunnerVox.AddComponent<AudioSource>();
+
+                GameObject loaderVox = new GameObject("loader");
+                loaderVox.transform.parent = testHolder.transform;
+                loaderVox.transform.position = testHolder.transform.position;
+                loaderVox.AddComponent<AudioSource>();
+
+                testHolder.AddComponent<VoiceHandler>();
+            }
+            else
+            {
+                GameObject new_voice = GameObject.Instantiate(american_crew_voice, vehicle.transform);
+                new_voice.transform.localPosition = new Vector3(0, 0, 0);
+                new_voice.transform.localEulerAngles = new Vector3(0, 0, 0);
+                CrewVoiceHandler handler = new_voice.GetComponent<CrewVoiceHandler>();
+                handler._chassis = vehicle._chassis as GHPC.NwhChassis;
+                vehicle._crewVoiceHandler = handler;
+                new_voice.SetActive(true);
+            }
 
             //Texture cosmetics
             GameObject de_markings = vehicle.transform.Find("LEO1A3_markings").gameObject;           
