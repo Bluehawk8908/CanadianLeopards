@@ -183,6 +183,7 @@ namespace CanadianLeopards
         {
             AmmoSwaps.Initalize();
             Utilities.FetchResources();
+            VoiceSet.Initalize();
 
             //INFANTRY
             if (convert_infantry.Value) {                
