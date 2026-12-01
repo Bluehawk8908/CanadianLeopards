@@ -2,7 +2,7 @@
 
 ![A column of C1s ready to march](https://i.imgur.com/UE1ipHA.jpeg)  
   
-This mod firstly overhauls the German Leopard 1A3 series of main battle tanks to represent Leopard C1s at CFB Lahr under the 4th Canadian Mechanized Brigade Group. This includes replacing the gunner's primary sight with an approximation of the SABCA Cobelda fire control system, adding a laser rangefinder and automatic lead calculation; enforcing the use of the PZB-200 night sight; replacing the MG3 machine-guns with the C6 (FN MAG, known to the Americans as the M240); alternating the suite of ammunition; removing and replacing decals, including troop callsigns on the turrets; and last but not least, replacing German crew voices with English ones. Additionally, the A1A1 and 1A4 Leopards with their cast turrets are used as a basis for representing the post-Cold War Leopard C2, complete with EMES-18 gunner's sight with thermal channel and improved stabilizers. Leopard 2s are upgraded on the basis of firstly an ahistorical 2A3 in Canadian service in the 80s, with 4th CMBG markings and all the same ammo and armour as its German counterpart, and secondly 2A4s in Canadian service circa 2010s without the additional modular armour of the 2A4M - benefiting from C-Tech armour and a more robust sabot round (DM53).
+This mod firstly overhauls the German Leopard 1A3 series of main battle tanks to represent Leopard C1s at CFB Lahr under the 4th Canadian Mechanized Brigade Group. This includes replacing the gunner's primary sight with an approximation of the SABCA Cobelda fire control system, adding a laser rangefinder and automatic lead calculation; enforcing the use of the PZB-200 night sight; replacing the MG3 machine-guns with the C6 (FN MAG, known to the Americans as the M240); alternating the suite of ammunition; removing and replacing decals, including troop callsigns on the turrets; and last but not least, replacing German crew voices with English ones following Canadian crew commands. Additionally, the A1A1 and 1A4 Leopards with their cast turrets are used as a basis for representing the post-Cold War Leopard C2, complete with EMES-18 gunner's sight with thermal channel and improved stabilizers. Leopard 2s are upgraded on the basis of firstly an ahistorical 2A3 in Canadian service in the 80s, with 4th CMBG markings and all the same ammo and armour as its German counterpart, and secondly 2A4s in Canadian service circa 2010s without the additional modular armour of the 2A4M - benefiting from C-Tech armour and a more robust sabot round (DM53).
 
 Ammunition options are: "historical" per Canadian armour in the 80s (APDS or APFSDS and HESH only, challenging to use!), "American" (M774 APFSDS and M456A2 HEAT only), or "German" for the default German ammunitions (Sabot, HEAT and HESH). When using the Canadian loadout, DM23 in the C1 is replaced with C76 (performing on par with FP105), DM13 becomes C35, and DM512 is L35. For the C2, sabot is upgraded to C127.  
 
@@ -13,6 +13,8 @@ Version 1.4 added the option to convert West German M113 APCs and infantry into 
 The C1's Cobelda sight has two magnification levels and when you apply lead, the camera will seem to jump ahead to where the gun is aiming, while the graticule lags behind to remain on the moving target. When you fire then, the tracer will seem to precede the target and curve into it as you pan across. The lead will not update in real time however, so if the target changes direction or speed, you will need to dump lead, track and lase again to re-acquire the firing solution.   
 
 The C2's EMES-18 sight is nearly identical in appearance and function to the EMES-15 seen on the Leopard 2 family. It has a very narrow field of view with a single magnification in the day channel, while the thermal channel has a WFOV for scanning and NFOV for fine aiming. Dynamic lead allows you to maintain a track on a moving target of changing speed or direction and fire confidently. However be aware, if the distance to the target is changing quickly, you will need to dump and relase. Like the Leo 1a4 or Leo2, the C2's EMES-18 requires you to press and hold the lase button (E by default) or the dedicated lead button (capslock by default) in addition to the palm switches (right mouse by default). Displays for readiness to fire, range, and ammunition indexed are displayed along the top of the sight instead of at the bottom.
+
+As of version 2.1, new voice assets and logic for structuring commands and responses between crewmen have been added to replace the American crew voices previously used, but this change can be reverted with an option in the config file.
 
 ***Installation***  
 This mod requires MelonLoader and is intended to be used with Version 0.6.1!
@@ -48,7 +50,8 @@ This mod does not copy or incorporate any material wholesale from other modders 
 1.7.1 - Added configuration options to omit certain Leopard variants from conversion  
 1.8 - Compatibility patch for GHPC 20261014, and Leopard C2s added  
 2.0 - Added Leopard 2 variants, modified turret for the C2, C6 coax appears properly in AAR x-ray view  
-2.1 - Added new voice lines for Canadian crew communication
+2.1 - Added new voice lines for Canadian crew communication  
+2.1.1 - Hotfix for GHPC 20261130
  
 ![Infantry on the move](https://i.imgur.com/XB1gVrA.jpeg)  
 ![Viewing a T-55 through the gunner's sight at point-blank range!](https://i.imgur.com/YEoP9Xf.jpeg)
