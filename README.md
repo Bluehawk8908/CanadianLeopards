@@ -14,7 +14,7 @@ The C1's Cobelda sight has two magnification levels and when you apply lead, the
 
 The C2's EMES-18 sight is nearly identical in appearance and function to the EMES-15 seen on the Leopard 2 family. It has a very narrow field of view with a single magnification in the day channel, while the thermal channel has a WFOV for scanning and NFOV for fine aiming. Dynamic lead allows you to maintain a track on a moving target of changing speed or direction and fire confidently. However be aware, if the distance to the target is changing quickly, you will need to dump and relase. Like the Leo 1a4 or Leo2, the C2's EMES-18 requires you to press and hold the lase button (E by default) or the dedicated lead button (capslock by default) in addition to the palm switches (right mouse by default). Displays for readiness to fire, range, and ammunition indexed are displayed along the top of the sight instead of at the bottom.
 
-As of version 2.1, new voice assets and logic for structuring commands and responses between crewmen have been added to replace the American crew voices previously used, but this change can be reverted with an option in the config file.
+As of version 2.1, new voice assets and logic for structuring commands and responses between crewmen have been added to replace the American crew voices previously used, but this change can be reverted with an option in the config file. Research for these voice lines came predominantly from B-GL-393-009/FP-001 Theory of Armoured Gunnery pt. 2, "Leopard C2 Application of Fire" (English ed.), (Gagetown, NB: Armour School, Department of National Defence, 2004).
 
 ***Installation***  
 This mod requires MelonLoader and is intended to be used with Version 0.6.1!
