@@ -54,6 +54,6 @@ This mod does not copy or incorporate any material wholesale from other modders 
 2.1.1 - Hotfix for GHPC 20261130
  
 ![Infantry on the move](https://i.imgur.com/XB1gVrA.jpeg)  
-![Viewing a T-55 through the gunner's sight at point-blank range!](https://i.imgur.com/YEoP9Xf.jpeg)
+![Viewing a T-55 through the gunner's sight at point-blank range!](https://imgur.com/HnYQuyk.jpeg) 
 ![A troop of Leopard 2s cover an advancing platoon](https://i.imgur.com/9P9LvvU.jpeg)
 
