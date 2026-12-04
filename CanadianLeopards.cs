@@ -47,6 +47,7 @@ namespace CanadianLeopards
     public class CanadianLeopardsClass : MelonMod
     {
         public static GameObject gameManager;
+        public static MelonPreferences_Entry<bool> canadian_voices;
         public static MelonPreferences_Entry<int> ammo_loadout;
         public static MelonPreferences_Entry<bool> carc_green;
         public static MelonPreferences_Entry<bool> no_threecolour;
@@ -73,6 +74,9 @@ namespace CanadianLeopards
         public override void OnInitializeMelon()
         {
             MelonPreferences_Category cfg = MelonPreferences.CreateCategory("Canadian Leopards");
+            canadian_voices = cfg.CreateEntry<bool>("Crew voices", true);
+            canadian_voices.Comment = "True for Canadian crew voices, false for American";
+
             ammo_loadout = cfg.CreateEntry<int>("Customize ammo loadout", 1);
             ammo_loadout.Comment = "1 for 'historical' Canadian munitions, 2 for 'American': M774 and HEAT, 3 to keep German defaults";
 
