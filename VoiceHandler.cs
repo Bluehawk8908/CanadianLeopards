@@ -110,6 +110,8 @@ namespace CanadianLeopards
 
         public void LateUpdate()
         {
+            ApplyCrewVolume();
+
             if (MissionStateController.CurrentState == MissionState.Planning) return;
 
             if (_gunnerCooldown < 0f) _gunnerCooldown = 0f;
@@ -157,8 +159,16 @@ namespace CanadianLeopards
             }            
         }
 
+        private void ApplyCrewVolume()
+        {
+            float crewVolume = GHPC.Utility.SaveLoadUtility.PlayerConfigData.CrewVolume;
+            commanderVox.volume = crewVolume;
+            gunnerVox.volume = crewVolume;
+            loaderVox.volume = crewVolume;
+        }
+
         public void GunnerPlay(VoiceLine voiceLine)
-        {            
+        {
             _gunnerCooldown += voiceLine.cooldownAdd;
             if (playerInput._unitAI != unitAI) return;
             gunnerVox.clip = voiceLine.clip;
