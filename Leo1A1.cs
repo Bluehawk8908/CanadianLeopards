@@ -13,27 +13,7 @@ using GHPC.PhysicsHelpers;
 using GHPC.Utility;
 
 namespace CanadianLeopards
-{
-
-    public class DamageGizmo : MonoBehaviour
-    {
-        public CameraSlot daySight;
-        public CameraSlot nightSight;
-        public FireControlSystem fcs;
-        public GHPC.Equipment.DestructibleComponent component;
-
-        void LateUpdate()
-        {
-            if (component.Health <= 0f)
-            {
-                daySight.ForceDamage();
-                nightSight.ForceDamage();
-                fcs._laserDestroyed = true;
-                enabled = false;
-            }
-        }
-
-    }
+{    
     public class EMESIndexer : MonoBehaviour
     {
         public WeaponSystem MainGun;
@@ -87,16 +67,7 @@ namespace CanadianLeopards
             GameObject lrf_holder = new GameObject("Laser Rangefinder");            
             lrf_holder.transform.SetParent(vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET/--Turret Scripts--/Sights/GPS"));
             lrf_holder.transform.localPosition = new Vector3(0f, 0f, 0.2f);
-            lrf_holder.transform.localRotation = Quaternion.identity;
-            //GHPC.Equipment.DestructibleComponent laser_dest = lrf_holder.AddComponent<GHPC.Equipment.DestructibleComponent>();
-            //laser_dest._name = "Laser rangefinder";
-            //laser_dest._damageThreshold = 1f;
-            //laser_dest._health = 2f;
-            //laser_dest._fullHealth = 2f;
-            //laser_dest._pressureTolerance = 1f;            
-            //laser_dest.ComponentCollision = lrf_holder.GetComponent<MeshCollider>();
-            //laser_dest.Unit = vehicle;             
-            //laser_dest.Destroyed += fcs.LaserDestroyed;
+            lrf_holder.transform.localRotation = Quaternion.identity;            
            
             fcs.LaserAim = LaserAimMode.ImpactPoint;
             //fcs.LaserComponent = laser_dest;
@@ -124,7 +95,7 @@ namespace CanadianLeopards
             UnityEngine.Object.Destroy(fcs.OpticalRangefinder);
             CameraSlot dayCam = dayOptic.slot;
             dayCam.ExclusiveItems = new GameObject[] { emes15_canvas };
-            dayCam.DefaultFov = 2.5f;
+            dayCam.DefaultFov = 2.75f;
             dayCam.VibrationBlurScale = 0f;
             dayCam.VibrationShakeMultiplier = 0.1f;
             //dayCam.HitZone = laser_dest;
@@ -177,6 +148,32 @@ namespace CanadianLeopards
             GameObject newGps_aar = newGps_container.transform.Find("default").gameObject;
             newGps_aar.layer = 8;
             newGps_aar.GetComponent<MeshRenderer>().material = oldSight_aar.GetComponent<AarVisual>().AarMaterial; //purely cosmetic
+            
+            MeshCollider newGps_coll = newGps_aar.AddComponent<MeshCollider>();
+            newGps_coll.convex = true;
+            newGps_coll.enabled = false;
+            vehicle_go.GetComponent<RaycastColliderGroup>().childColliders.Add(newGps_coll);
+
+            UniformArmor newGps_arm = newGps_aar.AddComponent<UniformArmor>();
+            newGps_arm._name = "gunner's primary sight";
+            newGps_arm._surfaceMaterial = ParticleEffectsManager.SurfaceMaterial.Steel;
+            newGps_arm.PrimaryHeatRha = 6f;
+            newGps_arm.PrimarySabotRha = 6f;
+            newGps_arm._canShatterLongRods = false;
+            newGps_arm.AngleMatters = false;
+            newGps_arm._normalizesHits = false;
+
+            GHPC.Equipment.DestructibleComponent newGps_dest = newGps_aar.AddComponent<GHPC.Equipment.DestructibleComponent>();
+            newGps_dest._name = "gunner's primary sight";
+            newGps_dest._damageThreshold = 0f;
+            newGps_dest._health = 5f;
+            newGps_dest._fullHealth = 5f;
+            newGps_dest._pressureTolerance = 1f;
+            //newGps_dest.ComponentCollision = newGps_coll;
+            newGps_dest.Unit = vehicle;
+            newGps_dest.Destroyed += dayCam.HandleSlotDestroyed;
+            newGps_dest.Destroyed += nightCam.HandleSlotDestroyed;
+
             AarVisual newGps_aarVis = newGps_aar.AddComponent<AarVisual>();
             newGps_aarVis.AarMaterial = newGps_aar.GetComponent<MeshRenderer>().material;
             oldSight_aar.GetComponent<AarVisual>()._renderers = new System.Collections.Generic.List<Renderer> { }; //we want to retain the collider but turn off the visual mesh
@@ -204,7 +201,8 @@ namespace CanadianLeopards
             reticle_mesh.reticleSO.lights[0].color = new Reticle.RGB(4f, 0f, 0f, true);
             ReticleTree.Angular design = reticle_mesh.reticleSO.planes[0].elements[0] as ReticleTree.Angular;
             if (design.elements.Count == 14) {
-                ReticleTree.Circle circle = new ReticleTree.Circle(position: new Vector2(0f, 0f), degrees: 0f, radius: 0.25f, thickness: 0.05f, iterations: 12);
+                foreach (ReticleTree.Line element in design.elements) { element.thickness = 0.1f; }              
+                ReticleTree.Circle circle = new ReticleTree.Circle(position: new Vector2(0f, 0f), degrees: 0f, radius: 0.18f, thickness: 0.1f, iterations: 12);
                 circle.illumination = ReticleTree.Light.Type.Powered;
                 circle.visualType = ReticleTree.VisualElement.Type.ReflectedAdditive;
                 design.elements.Add(circle);
@@ -343,9 +341,7 @@ namespace CanadianLeopards
             GameObject skirts_cut0 = vehicle.transform.Find("LEO1A1_mesh/skirts_cut0").gameObject;
             GameObject skirts_cut1 = vehicle.transform.Find("LEO1A1_mesh/skirts_cut1").gameObject;
             GameObject skirts_cut2 = vehicle.transform.Find("LEO1A1_mesh/skirts_cut2").gameObject;
-            GameObject wheels = vehicle.transform.Find("LEO1A1_mesh/running gear").gameObject;
-            turret_early.GetComponent<MeshRenderer>().material = base_mr.material;
-            turret_late.GetComponent<MeshRenderer>().material = base_mr.material;
+            GameObject wheels = vehicle.transform.Find("LEO1A1_mesh/running gear").gameObject;            
             gun_barrel.GetComponent<SkinnedMeshRenderer>().material = base_mr.material;
             side_skirts.GetComponent<MeshRenderer>().material = base_mr.material;
             skirt_full.GetComponent<MeshRenderer>().material = base_mr.material;
@@ -359,6 +355,7 @@ namespace CanadianLeopards
             new_turret.transform.localPosition = new Vector3(0f, 0.3834f, -0.2255f);
             active_turret.SetActive(false);
             new_turret.GetComponent<MeshRenderer>().material = base_mr.material;
+            RendererMaterial turret_rm = new RendererMaterial { Renderer = new_turret.GetComponent<MeshRenderer>() };
 
             GameObject emes18Model = GameObject.Instantiate(emes18_model, turret.transform);
             emes18Model.transform.localPosition = new Vector3(0.525f, 0.78f, 0.425f);
@@ -392,17 +389,12 @@ namespace CanadianLeopards
             GHPC.Equipment.DestructibleComponent doghouse_destruct = emes18AAR.AddComponent<GHPC.Equipment.DestructibleComponent>();
             doghouse_destruct._name = "EMES-18 doghouse";
             doghouse_destruct._damageThreshold = 1f;
-            doghouse_destruct._health = 2f;
-            doghouse_destruct._fullHealth = 2f;
+            doghouse_destruct._health = 5f;
+            doghouse_destruct._fullHealth = 5f;
             doghouse_destruct._pressureTolerance = 1f;
-            doghouse_destruct.Unit = vehicle;
-            doghouse_destruct.ComponentCollision = lrf_holder.GetComponent<MeshCollider>();
+            doghouse_destruct.Unit = vehicle;            
             fcs.LaserComponent = doghouse_destruct;
-            DamageGizmo gizmo = emes18AAR.AddComponent<DamageGizmo>();
-            gizmo.daySight = dayCam;
-            gizmo.nightSight = nightCam; 
-            gizmo.fcs = fcs; 
-            gizmo.component = doghouse_destruct;
+            doghouse_destruct.Destroyed += fcs.LaserDestroyed;
 
             UniformArmor doghouse_armour = emes18AAR.AddComponent<UniformArmor>();            
             doghouse_armour._name = "EMES-18 doghouse";
@@ -437,6 +429,7 @@ namespace CanadianLeopards
             FlammablesManager flammables = vehicle.GetComponent<FlammablesManager>();
             flammables._scorchRendererMaterials.Add(maple_left_rm);
             flammables._scorchRendererMaterials.Add(maple_right_rm);
+            flammables._scorchRendererMaterials.Add(turret_rm);
             flammables._scorchRendererMaterials.Add(emes_rm);
 
             //Turret numbers: Company [1-4], Troop [1-4], Vic [blank, A B C]
