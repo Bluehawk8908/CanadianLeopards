@@ -98,7 +98,7 @@ namespace CanadianLeopards
             {
                 LoadoutManager loadout_manager = vehicle_go.GetComponent<LoadoutManager>();
                 AmmoSwaps.Modern2A4(loadout_manager);
-            }
+            }            
 
             //Adding English Voices
             vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false);
@@ -135,14 +135,14 @@ namespace CanadianLeopards
                 handler._chassis = vehicle._chassis as GHPC.NwhChassis;
                 vehicle._crewVoiceHandler = handler;
                 new_voice.SetActive(true);
-            }
+            }            
 
             //Replacing Coax MG
             WeaponSystemInfo coax = vehicle.GetComponent<WeaponsManager>().Weapons[1];
             coax.Name = "7.62mm machine gun C6";
             AmmoFeed coax_ammo = coax.Weapon.Feed;
             coax_ammo._totalCycleTime = 0.08f;
-            coax.Weapon.WeaponSound.LoopEventPath = "event:/Weapons/MG_m240_750rmp";
+            coax.Weapon.WeaponSound.LoopEventPath = "event:/Weapons/MG_m240_750rmp";            
 
             //replacing loader hatch MG                        
             GameObject mount = GameObject.Instantiate(mg_mount, turret);                      
@@ -151,7 +151,7 @@ namespace CanadianLeopards
             GameObject c6 = GameObject.Instantiate(fn_mag, mount.transform);
             c6.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
             c6.transform.localPosition = new Vector3(0f, -0.0004f, -0.0008f);
-            c6.transform.localRotation = Quaternion.Euler(new Vector3(0f, 0f, 180f));
+            c6.transform.localRotation = Quaternion.Euler(new Vector3(0f, 0f, 180f));            
 
             //enforcing 2A3 cosmetics
             Transform mesh = vehicle_go.transform.Find("LEO2_mesh");
@@ -220,14 +220,14 @@ namespace CanadianLeopards
             basketArmourContainer.transform.localPosition = new Vector3(0f, 0.1f, 0.57f); 
             MeshCollider basketCollider = basketArmour.AddComponent<MeshCollider>();            
             basketCollider.enabled = false;
-            UniformArmor doghouse_armour = basketArmour.AddComponent<UniformArmor>();
-            doghouse_armour._name = "turret bustle basket";
-            doghouse_armour._surfaceMaterial = ParticleEffectsManager.SurfaceMaterial.Steel;
-            doghouse_armour.PrimaryHeatRha = 3f;
-            doghouse_armour.PrimarySabotRha = 3f;
-            doghouse_armour._canShatterLongRods = false;
-            doghouse_armour.AngleMatters = false;
-            doghouse_armour._normalizesHits = false;
+            UniformArmor basket_ua = basketArmour.AddComponent<UniformArmor>();
+            basket_ua._name = "turret bustle basket";
+            basket_ua._surfaceMaterial = ParticleEffectsManager.SurfaceMaterial.Steel;
+            basket_ua.PrimaryHeatRha = 3f;
+            basket_ua.PrimarySabotRha = 3f;
+            basket_ua._canShatterLongRods = false;
+            basket_ua.AngleMatters = false;
+            basket_ua._normalizesHits = false;
             vehicle_go.GetComponent<RaycastColliderGroup>().childColliders.Add(basketCollider);
 
             //maple leaves
