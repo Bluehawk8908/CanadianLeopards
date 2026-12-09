@@ -45,11 +45,15 @@ namespace CanadianLeopards
             lrf_holder.transform.localRotation = Quaternion.identity;
             GameObject gps_aar = vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET").GetComponent<LateFollowTarget>().LateFollowers[0]
                 .gameObject.transform.Find("LEO1_AAR_turret/TEM-2").gameObject;
+            gps_aar.transform.localPosition = new Vector3(0.6f, 2.23f, 1.1f);
+            gps_aar.transform.localScale = new Vector3(0.2f, 0.5f, 0.3f);
             GHPC.Equipment.DestructibleComponent laser_dest = gps_aar.AddComponent<GHPC.Equipment.DestructibleComponent>();
             laser_dest._health = 5f;
             laser_dest._fullHealth = 5f;
             laser_dest._pressureTolerance = 1f;
-            laser_dest._name = "gunner's primary sight";            
+            laser_dest._name = "laser rangefinder";
+            laser_dest.Destroyed += fcs.LaserDestroyed;
+            fcs.LaserComponent = laser_dest;
 
             fcs.LaserAim = LaserAimMode.ImpactPoint;
             fcs.LaserComponent = laser_dest;
@@ -95,12 +99,6 @@ namespace CanadianLeopards
                 vehicle.transform.Find("LEO1A3_mesh/PERI R12").gameObject.SetActive(false);                
             }
             sabca_cam.NightSightAtNightOnly = false;
-
-            DamageGizmo gizmo = vehicle_go.AddComponent<DamageGizmo>();
-            gizmo.component = laser_dest;
-            gizmo.fcs = fcs;
-            gizmo.daySight = sabca_cam;
-            gizmo.nightSight = fcs.NightOptic.slot;
 
             GHPC.AI.UnitAI unitAI = vehicle_go.GetComponentInChildren<GHPC.AI.UnitAI>();
             unitAI.LeadType = GHPC.AI.Targeting.AimTimeCalculator.AimLeadAdjustmentType.Automatic;
@@ -181,10 +179,36 @@ namespace CanadianLeopards
             GameObject oldSight_aar = turret_aar.transform.Find("TEM-2").gameObject;
             GameObject newGps_aar = newGps_container.transform.Find("default").gameObject;
             newGps_aar.layer = 8;
-            newGps_aar.GetComponent<MeshRenderer>().material = oldSight_aar.GetComponent<AarVisual>().AarMaterial; //purely cosmetic
+            newGps_aar.tag = "Penetrable";
+            newGps_aar.GetComponent<MeshRenderer>().material = oldSight_aar.GetComponent<AarVisual>().AarMaterial; //purely cosmetic            
+            
+            MeshCollider newGps_coll = newGps_aar.AddComponent<MeshCollider>();
+            newGps_coll.convex = true;
+            newGps_coll.enabled = false;            
+            vehicle_go.GetComponent<GHPC.PhysicsHelpers.RaycastColliderGroup>().childColliders.Add(newGps_coll);
+            
+            UniformArmor newGps_arm = newGps_aar.AddComponent<UniformArmor>();
+            newGps_arm._name = "gunner's primary sight";
+            newGps_arm._surfaceMaterial = ParticleEffectsManager.SurfaceMaterial.Steel;
+            newGps_arm.PrimaryHeatRha = 6f;
+            newGps_arm.PrimarySabotRha = 6f;
+            newGps_arm._canShatterLongRods = false;
+            newGps_arm.AngleMatters = false;
+            newGps_arm._normalizesHits = false;
+                      
+            GHPC.Equipment.DestructibleComponent newGps_dest = newGps_aar.AddComponent<GHPC.Equipment.DestructibleComponent>();
+            newGps_dest._name = "gunner's primary sight";
+            newGps_dest._damageThreshold = 0f;
+            newGps_dest._health = 5f;
+            newGps_dest._fullHealth = 5f;
+            newGps_dest._pressureTolerance = 1f;            
+            newGps_dest.Unit = vehicle;
+            newGps_dest.Destroyed += sabca_cam.HandleSlotDestroyed;
+
             AarVisual newGps_aarVis = newGps_aar.AddComponent<AarVisual>();
             newGps_aarVis.AarMaterial = newGps_aar.GetComponent<MeshRenderer>().material;
             oldSight_aar.GetComponent<AarVisual>()._renderers = new System.Collections.Generic.List<Renderer> { }; //we want to retain the collider but turn off the visual mesh
+            oldSight_aar.GetComponent<UniformArmor>()._name = "laser rangefinder";
 
             //Replacing Coax MG
             coax.Name = "7.62mm machine gun C6";
