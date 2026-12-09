@@ -62,6 +62,7 @@ namespace CanadianLeopards
         private float _loaderCooldown = 0f;
         private float _coaxCooldown = 0f;
         private float _traverseCooldown = 0f;
+        private float _exclamationCooldown = 0f;
         private DegradedRange _degradedRange = DegradedRange.NOTDEGRADED;
 
         private GHPC.AI.Interfaces.ITarget _currentTarget;
@@ -93,6 +94,7 @@ namespace CanadianLeopards
             broker.CrewMemberIncapacitated += this.CrewmanIncapacitated;
             broker.CrewCompartmentPenetrated += this.CompartmentPenetrated;
             broker.EvacuationCalled += this.Evacuation;
+            CanadianLeopardsClass.gameManager.GetComponent<GHPC.Audio.AudioSettingsManager>().CrewVolumeChanged += this.SetVolume;
 
             int r1 = UnityEngine.Random.Range(-1, 2);
             int r2;
@@ -102,6 +104,11 @@ namespace CanadianLeopards
             commanderVox.pitch = 1f * (1f + (r1 / 20f));
             gunnerVox.pitch = 1f * (1f + (r2 / 20f));
             loaderVox.pitch = 1f * (1f + (r3 / 20f));
+
+            float currentVolume = GHPC.Utility.SaveLoadUtility.PlayerConfigData.CrewVolume;            
+            commanderVox.volume = currentVolume;
+            gunnerVox.volume = currentVolume;
+            loaderVox.volume = currentVolume;
 
             _loaderQueue.Enqueue(new VoiceLine(VoiceSet.SabotLoadedGunSafe[0, 1], "Sabot loaded, gun safe", 3f));
             _gunnerQueue.Enqueue(new VoiceLine(VoiceSet.BattleMainStartmode[0, 1], "Battle, main, start mode", 3f));
@@ -126,6 +133,9 @@ namespace CanadianLeopards
 
             if (_traverseCooldown < 0f) _traverseCooldown = 0f;
             if (_traverseCooldown > 0f) _traverseCooldown -= Time.deltaTime;
+
+            if (_exclamationCooldown < 0f) _exclamationCooldown = 0f;
+            if (_exclamationCooldown > 0f) _exclamationCooldown -= Time.deltaTime;
 
             if (!gunnerVox.isPlaying && _gunnerCooldown == 0f && _gunnerQueue.Count > 0) GunnerPlay(_gunnerQueue.Dequeue());
             if (!commanderVox.isPlaying && _commanderCooldown == 0f && _commanderQueue.Count > 0) CommanderPlay(_commanderQueue.Dequeue());
@@ -819,16 +829,18 @@ namespace CanadianLeopards
 
         private void CrewmanWounded(GHPC.Crew.CrewPosition position)
         {
+            if (_exclamationCooldown > 0f) return;
             if (playerInput._unitAI != unitAI) return;
             int random = UnityEngine.Random.Range(0, 8);
             loaderVox.Stop();
             loaderVox.clip = VoiceSet.Pain[random];
             loaderVox.Play();
             subtitler.AppendMessage(VoiceSet.PainSubs[random], 3f);
+            _exclamationCooldown = 0.5f;
         }
 
         private void CrewmanIncapacitated(GHPC.Crew.CrewPosition position)
-        {
+        {            
             if (playerInput._unitAI != unitAI) return;
             switch (position)
             {
@@ -847,6 +859,7 @@ namespace CanadianLeopards
                 case GHPC.Crew.CrewPosition.Driver:
                     break;                    
             }
+            if (_exclamationCooldown > 0f) return;
             int random = UnityEngine.Random.Range(0, 8);
             loaderVox.Stop();
             loaderVox.clip = VoiceSet.Pain[random];
@@ -860,6 +873,7 @@ namespace CanadianLeopards
                 gunnerVox.Play();                
                 subtitler.AppendMessage(VoiceSet.ShockSubs[newRandom]);                
             }
+            _exclamationCooldown = 0.5f;
         }
 
         private void DangerousThreat()
@@ -872,6 +886,7 @@ namespace CanadianLeopards
 
         private void CompartmentPenetrated(AmmoType ammo)
         {
+            if (_exclamationCooldown > 0f) return;
             if (playerInput._unitAI != unitAI) return;
             int random = UnityEngine.Random.Range(0, 10);
             loaderVox.Stop();
@@ -886,6 +901,7 @@ namespace CanadianLeopards
                 gunnerVox.Play();
                 subtitler.AppendMessage(VoiceSet.PainSubs[random], 3f);
             }
+            _exclamationCooldown = 0.5f;
         }
 
         private void Evacuation(bool fire)
@@ -913,6 +929,14 @@ namespace CanadianLeopards
             return index;
         }
 
+        private void SetVolume(float newVolume)
+        {
+            newVolume /= 100;
+            commanderVox.volume = newVolume;
+            gunnerVox.volume = newVolume;
+            loaderVox.volume = newVolume;            
+        }
+
         private void UnregisterEvents() 
         {
             broker.WeaponFired -= this.Firing;
@@ -924,6 +948,7 @@ namespace CanadianLeopards
             broker.CrewMemberIncapacitated -= this.CrewmanIncapacitated;
             broker.CrewCompartmentPenetrated -= this.CompartmentPenetrated;
             broker.EvacuationCalled -= this.Evacuation;
+            CanadianLeopardsClass.gameManager.GetComponent<GHPC.Audio.AudioSettingsManager>().CrewVolumeChanged -= this.SetVolume;
         }
     }    
 }
