@@ -19,18 +19,15 @@ namespace CanadianLeopards
     }
 
     public class GrafenGizmo : MonoBehaviour
-    {
-        static bool done;
+    {        
         static bool spawned;
         
         void Awake()
-        {
-            done = false;
+        {            
             spawned = false;
         }
         void LateUpdate()
-        {
-            if (done) Destroy(gameObject);
+        {            
             if (!spawned) { CanadianLeopardsClass.ShowcaseExtras(); spawned = true; }  
             if (GHPC.World.SceneUnitsManager.Instance.AllUnitsInScene.Count == 40) {
                 Vehicle[] newList = GameObject.FindObjectsByType<Vehicle>(FindObjectsSortMode.None);                
@@ -40,7 +37,7 @@ namespace CanadianLeopards
                     if (vehicle.UniqueName == "LEO1A3A3" || vehicle.UniqueName == "LEO1A3")
                     { Leo1A3.Convert(vehicle); }
                 }
-                done = true;
+                Destroy(gameObject);
             }
         }
     }
