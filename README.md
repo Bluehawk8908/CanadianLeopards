@@ -51,7 +51,8 @@ This mod does not copy or incorporate any material wholesale from other modders 
 1.8 - Compatibility patch for GHPC 20261014, and Leopard C2s added  
 2.0 - Added Leopard 2 variants, modified turret for the C2, C6 coax appears properly in AAR x-ray view  
 2.1 - Added new voice lines for Canadian crew communication  
-2.1.1 - Hotfix for GHPC 20261130
+2.1.1 - Hotfix for GHPC 20261130  
+2.1.2 - Volume control for crew voices, various cleanup  
  
 ![Infantry on the move](https://i.imgur.com/XB1gVrA.jpeg)  
 ![Viewing a T-55 through the gunner's sight at point-blank range!](https://imgur.com/HnYQuyk.jpeg) 
