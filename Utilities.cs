@@ -33,24 +33,30 @@ namespace CanadianLeopards
         public static GameObject dressing_prefab;
         public static Texture2D maple;
         public static Texture2D maple_black;
+        public static Texture2D maple_snow;
         public static Texture2D A1_base;
         public static Texture2D carc_green;
         public static Texture2D A3_base;
         public static Texture2D callsigns;
         public static Texture2D callsigns_black;
+        public static Texture2D callsigns_snow;
         public static Texture2D A1_camomask;
         public static Texture2D A3_camomask;
         public static Texture2D tac;
         public static Texture2D tac_generic;
         public static Texture2D panther;
         public static Texture2D mlc46;
+        public static Texture2D mlc46_snow;
         public static Texture2D mlc46_black;
+        public static Texture2D mlc46_black_snow;
         public static Texture2D canInf;
         public static Texture2D canInf_nm;
         public static Texture2D canInf_sm;
         public static Texture2D apc;
         public static Texture2D flag;
+        public static Texture2D flag_snow;
         public static Texture2D mlcAPC;
+        public static Texture2D mlcAPC_snow;
         public static Texture2D tacAPC;
         public static Texture2D L2_base;
         public static Texture2D L2_camomask;
@@ -62,6 +68,8 @@ namespace CanadianLeopards
         public static Texture2D chevron_white;
         public static Texture2D chevron_gold;
         public static Texture2D chevron_black;
+        public static Texture2D chevron_snow;
+        public static Texture2D emes_mask;
 
 
         public static void FetchResources()
@@ -110,7 +118,7 @@ namespace CanadianLeopards
             if (mg_mount == null)
             {
                 var lafette_bundle = AssetBundle.LoadFromFile(Path.Combine(MelonEnvironment.ModsDirectory + "/CanadianLeopards", "lafette"));
-                if (lafette_bundle == null) MelonLogger.Error("Could not load Leo 1A5 asset bundle");
+                if (lafette_bundle == null) MelonLogger.Error("Could not load lafette gun-mount asset bundle");
                 mg_mount = lafette_bundle.LoadAsset("assets/lafette_detached.fbx") as GameObject;
                 Utilities.Log("lafette mg mount read from disk");
                 lafette_bundle.Unload(false);
@@ -189,24 +197,30 @@ namespace CanadianLeopards
                 if (texture_bundle == null) MelonLogger.Error("Could not load texture asset bundle!");
                 maple = texture_bundle.LoadAsset<Texture2D>("assets/tex/maple.png");
                 maple_black = texture_bundle.LoadAsset<Texture2D>("assets/tex/maple_black.png");
+                maple_snow = texture_bundle.LoadAsset<Texture2D>("assets/tex/maple_snow.png");
                 A1_base = texture_bundle.LoadAsset<Texture2D>("assets/tex/1A1_base.png");
                 carc_green = texture_bundle.LoadAsset<Texture2D>("assets/tex/green.png");
                 A3_base = texture_bundle.LoadAsset<Texture2D>("assets/tex/1A3_base.png");
                 callsigns = texture_bundle.LoadAsset<Texture2D>("assets/tex/callsigns.png");
                 callsigns_black = texture_bundle.LoadAsset<Texture2D>("assets/tex/callsigns_black.png");
+                callsigns_snow = texture_bundle.LoadAsset<Texture2D>("assets/tex/callsigns_snow.png");
                 A1_camomask = texture_bundle.LoadAsset<Texture2D>("assets/tex/A1_mask.png");
                 A3_camomask = texture_bundle.LoadAsset<Texture2D>("assets/tex/A3_mask.png");
                 tac = texture_bundle.LoadAsset<Texture2D>("assets/tex/tac.png");
                 tac_generic = texture_bundle.LoadAsset<Texture2D>("assets/tex/tac_generic.png");
                 panther = texture_bundle.LoadAsset<Texture2D>("assets/tex/CAT87.png");
                 mlc46 = texture_bundle.LoadAsset<Texture2D>("assets/tex/mlc46.png");
+                mlc46_snow = texture_bundle.LoadAsset<Texture2D>("assets/tex/mlc46_snow.png");
                 mlc46_black = texture_bundle.LoadAsset<Texture2D>("assets/tex/mlc46_black.png");
+                mlc46_black_snow = texture_bundle.LoadAsset<Texture2D>("assets/tex/mlc46_black_snow.png");
                 canInf = texture_bundle.LoadAsset<Texture2D>("assets/tex/can_inf.png");
                 canInf_nm = texture_bundle.LoadAsset<Texture2D>("assets/tex/can_inf_nm.png");
                 canInf_sm = texture_bundle.LoadAsset<Texture2D>("assets/tex/can_inf_sm.png");
                 apc = texture_bundle.LoadAsset<Texture2D>("assets/tex/apc.png");
                 flag = texture_bundle.LoadAsset<Texture2D>("assets/tex/flag.png");
+                flag_snow = texture_bundle.LoadAsset<Texture2D>("assets/tex/flag_snow.png");
                 mlcAPC = texture_bundle.LoadAsset<Texture2D>("assets/tex/mlc_apc.png");
+                mlcAPC_snow = texture_bundle.LoadAsset<Texture2D>("assets/tex/mlc_apc_snow.png");
                 tacAPC = texture_bundle.LoadAsset<Texture2D>("assets/tex/tac_apc.png");
                 L2_base = texture_bundle.LoadAsset<Texture2D>("assets/tex/L2_base.png");
                 L2_camomask = texture_bundle.LoadAsset<Texture2D>("assets/tex/L2_mask.png");
@@ -218,11 +232,13 @@ namespace CanadianLeopards
                 chevron_white = texture_bundle.LoadAsset<Texture2D>("assets/tex/chevron_white.png");
                 chevron_gold = texture_bundle.LoadAsset<Texture2D>("assets/tex/chevron_gold.png");
                 chevron_black = texture_bundle.LoadAsset<Texture2D>("assets/tex/chevron_black.png");
+                chevron_snow = texture_bundle.LoadAsset<Texture2D>("assets/tex/chevron_snow.png");
+                emes_mask = texture_bundle.LoadAsset<Texture2D>("assets/tex/emes_mask.png");
                 Utilities.Log("Texture files loaded from disk");
                 texture_bundle.Unload(false);
             }
         }
-        public static Texture2D FetchTex(int x, int y, string path) //no longer used, kept for quick testing
+        public static Texture2D FetchTex(int x, int y, string path)
         {
             Texture2D temp = new Texture2D(x, y);
             try
@@ -234,7 +250,7 @@ namespace CanadianLeopards
             return temp;
         }
 
-        public static Texture2D FetchTex(int x, int y, string path, bool linear) //this overload is for handling non-color maps like normals and specular
+        public static Texture2D FetchTex(int x, int y, string path, bool linear)
         {
             Texture2D temp = new Texture2D(x, y, TextureFormat.DXT5, true, linear);
             try
