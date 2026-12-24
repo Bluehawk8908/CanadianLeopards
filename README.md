@@ -53,6 +53,7 @@ This mod does not copy or incorporate any material wholesale from other modders 
 2.1 - Added new voice lines for Canadian crew communication  
 2.1.1 - Hotfix for GHPC 20261130  
 2.1.2 - Volume control for crew voices, various cleanup  
+2.1.3 - Added support for snow effects  
  
 ![Infantry on the move](https://i.imgur.com/XB1gVrA.jpeg)  
 ![Viewing a T-55 through the gunner's sight at point-blank range!](https://imgur.com/HnYQuyk.jpeg) 
