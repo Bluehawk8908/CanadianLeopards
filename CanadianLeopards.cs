@@ -67,6 +67,7 @@ namespace CanadianLeopards
         public static MelonPreferences_Entry<bool> mute_logger;
                 
         public static bool graf;
+        public static bool snow;
         
         public override void OnInitializeMelon()
         {
@@ -181,7 +182,9 @@ namespace CanadianLeopards
         }
 
         public IEnumerator Conversion(GameState _)
-        {
+        {            
+            snow = GHPC.World.Weather.Instance.IsWinter;
+
             AmmoSwaps.Initalize();
             Utilities.FetchResources();
             VoiceSet.Initalize();
