@@ -50,9 +50,13 @@ namespace CanadianLeopards
             Texture2D A1_base = (CanadianLeopardsClass.carc_green.Value) ? Utilities.carc_green : Utilities.A1_base;
             Texture2D A1_camomask = Utilities.A1_camomask;
             Texture2D maple = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.maple : Utilities.maple_black;
+            Texture2D maple_snow = Utilities.maple_snow;
             Texture2D callsigns = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.callsigns : Utilities.callsigns_black;
+            Texture2D callsigns_snow = Utilities.callsigns_snow;
             Texture2D tac = Utilities.tac;
-            Texture2D mlc = Utilities.mlc46;            
+            Texture2D mlc = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.mlc46 : Utilities.mlc46_black;
+            Texture2D mlc_snow = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.mlc46_snow : Utilities.mlc46_black_snow;
+            Texture2D emes_mask = Utilities.emes_mask;
 
             WeaponSystem maingun = vehicle.GetComponent<WeaponsManager>().Weapons[0].Weapon;
             WeaponSystemInfo coax = vehicle.GetComponent<WeaponsManager>().Weapons[1];
@@ -201,7 +205,7 @@ namespace CanadianLeopards
             reticle_mesh.reticleSO.lights[0].color = new Reticle.RGB(4f, 0f, 0f, true);
             ReticleTree.Angular design = reticle_mesh.reticleSO.planes[0].elements[0] as ReticleTree.Angular;
             if (design.elements.Count == 14) {
-                foreach (ReticleTree.Line element in design.elements) { element.thickness = 0.1f; }              
+                foreach (ReticleTree.Line element in design.elements) { element.thickness = 0.1f; }                
                 ReticleTree.Circle circle = new ReticleTree.Circle(position: new Vector2(0f, 0f), degrees: 0f, radius: 0.18f, thickness: 0.1f, iterations: 12);
                 circle.illumination = ReticleTree.Light.Type.Powered;
                 circle.visualType = ReticleTree.VisualElement.Type.ReflectedAdditive;
@@ -367,6 +371,7 @@ namespace CanadianLeopards
             emesNewMat.SetTexture("_Albedo", albedo);
             emesNewMat.SetTexture("_Normal", normal);
             emesNewMat.SetTexture("_Smoothness", spec);
+            emesNewMat.SetTexture("_PaintMask", emes_mask);
             emesNewMat.SetTexture("_Occlusion", Texture2D.whiteTexture);
             emesNewMat.SetFloat("_CamoAmount", 0f);            
             emes_mr.material = emesNewMat;
@@ -411,7 +416,8 @@ namespace CanadianLeopards
             GameObject maple_left = new GameObject("Mapleleaf_left");
             maple_left.transform.parent = turret.transform;
             maple_left.transform.position = turret.transform.position;
-            Utilities.NewQuad(maple_left, cross_mat, maple);
+            if (CanadianLeopardsClass.snow) Utilities.NewQuad(maple_left, cross_mat, maple_snow); 
+            else Utilities.NewQuad(maple_left, cross_mat, maple);
             maple_left.transform.localScale = new Vector3(0.155f, 0.155f, 0.155f);
             maple_left.transform.localPosition = new Vector3(-0.84f, 0.635f, 0.55f);
             maple_left.transform.localRotation = Quaternion.Euler(new Vector3(0f, 18f, 62f));            
@@ -420,7 +426,8 @@ namespace CanadianLeopards
             GameObject maple_right = new GameObject("Mapleleaf_right");
             maple_right.transform.parent = turret.transform;
             maple_right.transform.position = turret.transform.position;
-            Utilities.NewQuad(maple_right, cross_mat, maple);
+            if (CanadianLeopardsClass.snow) Utilities.NewQuad(maple_right, cross_mat, maple_snow);
+            else Utilities.NewQuad(maple_right, cross_mat, maple);
             maple_right.transform.localScale = new Vector3(0.155f, 0.155f, 0.155f);            
             maple_right.transform.localPosition = new Vector3(0.83f, 0.644f, 0.54f);
             maple_right.transform.localRotation = Quaternion.Euler(new Vector3(0f, 163f, 62f));            
@@ -463,7 +470,8 @@ namespace CanadianLeopards
             GameObject numbers_go;
             numbers_go = vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET/NUMBERS").gameObject;
             MeshRenderer numbers = numbers_go.GetComponent<MeshRenderer>();
-            numbers.material.mainTexture = callsigns;            
+            if (CanadianLeopardsClass.snow) numbers.material.mainTexture = callsigns_snow; 
+            else numbers.material.mainTexture = callsigns;            
 
             numbers_go.transform.localPosition = new Vector3(1.115f, 0.31f, -1.345f); //moving turret numbers to back of the turret
             numbers_go.transform.localRotation = numbers_go.transform.localRotation * Quaternion.Euler(0f, 90f, 7f);
@@ -532,7 +540,8 @@ namespace CanadianLeopards
                 GameObject mlc_decal = new GameObject("MLC decal");
                 mlc_decal.transform.parent = active_hull.transform;
                 mlc_decal.transform.position = active_hull.transform.position;
-                Utilities.NewQuad(mlc_decal, numbers.material, mlc);
+                if (CanadianLeopardsClass.snow) Utilities.NewQuad(mlc_decal, numbers.material, mlc_snow);
+                else Utilities.NewQuad(mlc_decal, numbers.material, mlc);
                 mlc_decal.transform.localPosition += new Vector3(1.6f, 3f, 1.15f);
                 mlc_decal.transform.localRotation = Quaternion.Euler(new Vector3(330f, 180f, 0f));
                 mlc_decal.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);                
