@@ -27,10 +27,13 @@ namespace CanadianLeopards
             Texture2D A3_base = Utilities.A3_base;
             Texture2D A3_camomask = Utilities.A3_camomask;
             Texture2D maple = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.maple : Utilities.maple_black;
+            Texture2D maple_snow = Utilities.maple_snow;
             Texture2D callsigns = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.callsigns : Utilities.callsigns_black;
+            Texture2D callsigns_snow = Utilities.callsigns_snow;
             Texture2D panther = Utilities.panther;
             Texture2D tac = Utilities.tac;
-            Texture2D mlc = Utilities.mlc46;            
+            Texture2D mlc = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.mlc46 : Utilities.mlc46_black;
+            Texture2D mlc_snow = (CanadianLeopardsClass.decals_outlined.Value) ? Utilities.mlc46_snow : Utilities.mlc46_black_snow;
 
             vehicle._friendlyName = "Leopard C1";  //New display name            
 
@@ -296,11 +299,9 @@ namespace CanadianLeopards
             GameObject cross = vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET/kreuz").gameObject;
             Material cross_mat = cross.GetComponent<MeshRenderer>().material;
             cross.SetActive(false);
-
-            GameObject active_hull;
-            MeshRenderer base_mr;
-            active_hull = vehicle.transform.Find("LEO1A3_mesh/1A3_hull").gameObject;            
-            base_mr = active_hull.GetComponent<MeshRenderer>();
+                       
+            GameObject active_hull = vehicle.transform.Find("LEO1A3_mesh/1A3_hull").gameObject;
+            MeshRenderer base_mr = active_hull.GetComponent<MeshRenderer>();            
             base_mr.material.SetTexture("_Albedo", A3_base);             
             base_mr.material.SetTexture("_PaintMask", A3_camomask);            
             if (CanadianLeopardsClass.no_threecolour.Value) base_mr.material.SetFloat("_CamoAmount", 0f);
@@ -319,7 +320,8 @@ namespace CanadianLeopards
             GameObject maple_left = new GameObject("Mapleleaf_left");
             maple_left.transform.parent = turret.transform;
             maple_left.transform.position = turret.transform.position;
-            Utilities.NewQuad(maple_left, cross_mat, maple);
+            if (CanadianLeopardsClass.snow) Utilities.NewQuad(maple_left, cross_mat, maple_snow);
+            else Utilities.NewQuad(maple_left, cross_mat, maple);
             maple_left.transform.localScale = new Vector3(0.165f, 0.165f, 0.165f);
             maple_left.transform.localPosition += new Vector3(-1.15f, 0.628f, 0.08f);
             maple_left.transform.localRotation = Quaternion.Euler(new Vector3(3f, 0f, 63f));            
@@ -328,7 +330,8 @@ namespace CanadianLeopards
             GameObject maple_right = new GameObject("Mapleleaf_right");
             maple_right.transform.parent = turret.transform;
             maple_right.transform.position = turret.transform.position;
-            Utilities.NewQuad(maple_right, cross_mat, maple);
+            if (CanadianLeopardsClass.snow) Utilities.NewQuad(maple_right, cross_mat, maple_snow);
+            else Utilities.NewQuad(maple_right, cross_mat, maple);
             maple_right.transform.localScale = new Vector3(0.165f, 0.165f, 0.165f);
             maple_right.transform.localPosition += new Vector3(1.15f, 0.628f, 0.1f);
             maple_right.transform.localRotation = Quaternion.Euler(new Vector3(0f, 180f, 62f));            
@@ -369,7 +372,8 @@ namespace CanadianLeopards
             GameObject numbers_go;
             numbers_go = vehicle.transform.Find("LEO1A1A1_rig/HULL/TURRET/numbers").gameObject; 
             MeshRenderer numbers = numbers_go.GetComponent<MeshRenderer>();
-            numbers.material.mainTexture = callsigns;            
+            if (CanadianLeopardsClass.snow) numbers.material.mainTexture = callsigns_snow;
+            else numbers.material.mainTexture = callsigns;            
 
             numbers_go.transform.localPosition = new Vector3(-0.42f, 0.55f, -1.245f);  //moving turret numbers to back of the turret
             numbers_go.transform.localRotation = Quaternion.Euler(270f, 270f, 0f);
@@ -394,7 +398,10 @@ namespace CanadianLeopards
             hull_numbers.transform.parent = active_hull.transform;
             hull_numbers.AddComponent<MeshFilter>();
             hull_numbers.AddComponent<MeshRenderer>();
-            hull_numbers.GetComponent<MeshRenderer>().material = numbers.material;
+            Material rear_callsign_mat = new Material(Shader.Find("Standard (FLIR)"));
+            rear_callsign_mat.CopyPropertiesFromMaterial(numbers.material);
+            rear_callsign_mat.mainTexture = callsigns;
+            hull_numbers.GetComponent<MeshRenderer>().material = rear_callsign_mat;
             hull_numbers.GetComponent<MeshFilter>().mesh = numbers_go.GetComponent<MeshFilter>().mesh;
             hull_numbers.transform.position = active_hull.transform.position;
             hull_numbers.transform.localPosition += new Vector3(-0.6f, 4.35f, 1.6f);
@@ -455,7 +462,8 @@ namespace CanadianLeopards
                 GameObject mlc_decal = new GameObject("MLC decal");
                 mlc_decal.transform.parent = active_hull.transform;
                 mlc_decal.transform.position = active_hull.transform.position;
-                Utilities.NewQuad(mlc_decal, numbers.material, mlc);
+                if (CanadianLeopardsClass.snow) Utilities.NewQuad(mlc_decal, numbers.material, mlc_snow); 
+                else Utilities.NewQuad(mlc_decal, numbers.material, mlc);
                 mlc_decal.transform.localPosition += new Vector3(0.84f, -0.62f, 1.48f);
                 mlc_decal.transform.localRotation = Quaternion.Euler(new Vector3(306f, 0f, 180f));
                 mlc_decal.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
