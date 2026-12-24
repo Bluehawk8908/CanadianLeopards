@@ -54,8 +54,10 @@ namespace CanadianLeopards
             Texture2D tan_net = Utilities.tan_net;
             Texture2D maple = Utilities.maple;
             Texture2D maple_black = Utilities.maple_black;
+            Texture2D maple_snow = Utilities.maple_snow;
             Texture2D callsigns = Utilities.callsigns;
             Texture2D callsigns_black = Utilities.callsigns_black;
+            Texture2D callsigns_snow = Utilities.callsigns_snow;
             Texture2D tac = Utilities.tac;
             Texture2D tac_generic = Utilities.tac_generic;
             Texture2D mlc60 = Utilities.mlc60;
@@ -64,22 +66,23 @@ namespace CanadianLeopards
             if (CanadianLeopardsClass.leo2a4_chevrons.Value == 2) chevron = Utilities.chevron_gold;
             else chevron = Utilities.chevron_white;
             Texture2D chevron_black = Utilities.chevron_black;
+            Texture2D chevron_snow = Utilities.chevron_snow;            
 
-            if (vehicle.UniqueName == "LEO2") vehicle._friendlyName = "Leopard 2A3"; 
+            if (vehicle.UniqueName == "LEO2") vehicle._friendlyName = "Leopard 2A3";
             else vehicle._friendlyName = "Leopard 2A4 CAN";  //New display name            
 
             Transform turret = vehicle_go.transform.Find("leo2_rig/hull/turret");
 
             //enforcing FLIR night channel
             if (vehicle.UniqueName == "LEO2")
-            {                
+            {
                 Transform gunSights = vehicle.transform.Find("leo2_rig/hull/turret/---TURRET SCRIPTS---/GPS");
                 FireControlSystem fcs = gunSights.GetComponent<FireControlSystem>();
                 GameObject new_optic = GameObject.Instantiate(emes15.transform.Find("FLIR").gameObject, gunSights);
                 CameraSlot flirCam = new_optic.GetComponent<CameraSlot>();
                 UsableOptic flirOptic = new_optic.GetComponent<UsableOptic>();
                 CameraSlot dayCam = gunSights.Find("Optic").GetComponent<CameraSlot>();
-                CameraSlot auxCam = dayCam.SlotToUseOnDestroy;                
+                CameraSlot auxCam = dayCam.SlotToUseOnDestroy;
 
                 flirCam.LinkedDaySight = dayCam;
                 flirCam.ExclusiveItems = new GameObject[] { gunSights.transform.Find("EMES-15 canvas").gameObject };
@@ -87,7 +90,7 @@ namespace CanadianLeopards
                 dayCam.LinkedNightSight = flirCam;
                 auxCam.LinkedNightSight = flirCam;
 
-                flirOptic.FCS = fcs;                
+                flirOptic.FCS = fcs;
                 flirOptic.LevelTransform = turret;
                 flirOptic.ReadyToFireObject = gunSights.transform.Find("EMES-15 canvas/-- ready to fire").gameObject;
                 flirOptic.UnreadyToFireObject = gunSights.transform.Find("EMES-15 canvas/-- unready to fire").gameObject;
@@ -98,7 +101,7 @@ namespace CanadianLeopards
             {
                 LoadoutManager loadout_manager = vehicle_go.GetComponent<LoadoutManager>();
                 AmmoSwaps.Modern2A4(loadout_manager);
-            }            
+            }
 
             //Adding English Voices
             vehicle.transform.Find("DE Tank Voice").gameObject.SetActive(false);
@@ -135,27 +138,27 @@ namespace CanadianLeopards
                 handler._chassis = vehicle._chassis as GHPC.NwhChassis;
                 vehicle._crewVoiceHandler = handler;
                 new_voice.SetActive(true);
-            }            
+            }
 
             //Replacing Coax MG
             WeaponSystemInfo coax = vehicle.GetComponent<WeaponsManager>().Weapons[1];
             coax.Name = "7.62mm machine gun C6";
             AmmoFeed coax_ammo = coax.Weapon.Feed;
             coax_ammo._totalCycleTime = 0.08f;
-            coax.Weapon.WeaponSound.LoopEventPath = "event:/Weapons/MG_m240_750rmp";            
+            coax.Weapon.WeaponSound.LoopEventPath = "event:/Weapons/MG_m240_750rmp";
 
             //replacing loader hatch MG                        
-            GameObject mount = GameObject.Instantiate(mg_mount, turret);                      
+            GameObject mount = GameObject.Instantiate(mg_mount, turret);
             mount.transform.localPosition = new Vector3(-0.91f, 0.975f, -0.53f);
             mount.transform.localRotation = Quaternion.Euler(new Vector3(271f, 177.16f, 0f));
             GameObject c6 = GameObject.Instantiate(fn_mag, mount.transform);
             c6.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
             c6.transform.localPosition = new Vector3(0f, -0.0004f, -0.0008f);
-            c6.transform.localRotation = Quaternion.Euler(new Vector3(0f, 0f, 180f));            
+            c6.transform.localRotation = Quaternion.Euler(new Vector3(0f, 0f, 180f));
 
             //enforcing 2A3 cosmetics
             Transform mesh = vehicle_go.transform.Find("LEO2_mesh");
-            if (vehicle.UniqueName == "LEO2") { 
+            if (vehicle.UniqueName == "LEO2") {
                 GameObject.Instantiate(leo2a1_hull, mesh);
                 GameObject newTurret = GameObject.Instantiate(leo2a1_turret, mesh);
                 SkinnedMeshRenderer newTurret_mr = newTurret.GetComponent<SkinnedMeshRenderer>();
@@ -187,24 +190,24 @@ namespace CanadianLeopards
                 if (mesh.transform.Find("turret A1") != null) mesh.transform.Find("turret A1").gameObject.SetActive(true);
             }
 
-            Material common2a4Mat = mesh.Find("hull common").GetComponent<MeshRenderer>().material;
+            Material common2a4Mat = mesh.Find("hull common").GetComponent<MeshRenderer>().material;            
             common2a4Mat.SetTexture("_Albedo", L2_base);
             common2a4Mat.SetTexture("_PaintMask", L2_camomask);
             if (vehicle.UniqueName == "LEO2A2") { common2a4Mat.SetFloat("_CamoAmount", 0.97f); } //2A1 and 2A2 both upgrade to 2A4, the latter will have camo
             if (CanadianLeopardsClass.leo2a4_camo.Value == 0) { common2a4Mat.SetFloat("_CamoAmount", 0f); }
-            if (CanadianLeopardsClass.leo2a4_camo.Value == 2) { 
-                common2a4Mat.SetTexture("_CamoLayer", L2_tan); 
+            if (CanadianLeopardsClass.leo2a4_camo.Value == 2) {
+                common2a4Mat.SetTexture("_CamoLayer", L2_tan);
                 common2a4Mat.SetTexture("_PaintMask", L2_tan_mask);
             }
             mesh.Find("hatches").GetComponent<SkinnedMeshRenderer>().material = common2a4Mat;
-            mesh.Find("running gear").GetComponent<SkinnedMeshRenderer>().material = common2a4Mat;            
-            mesh.Find("rear skirt down").GetComponent<MeshRenderer>().material = common2a4Mat;            
+            mesh.Find("running gear").GetComponent<SkinnedMeshRenderer>().material = common2a4Mat;
+            mesh.Find("rear skirt down").GetComponent<MeshRenderer>().material = common2a4Mat;
             mesh.Find("rear skirt unclipped").GetComponent<SkinnedMeshRenderer>().material = common2a4Mat;
-            if (vehicle.UniqueName != "LEO2") { 
+            if (vehicle.UniqueName != "LEO2") {
                 mesh.transform.Find("turret A1").GetComponent<SkinnedMeshRenderer>().material = common2a4Mat;
-                mesh.transform.Find("hull 2A1 late").GetComponent<MeshRenderer>().material = common2a4Mat; 
+                mesh.transform.Find("hull 2A1 late").GetComponent<MeshRenderer>().material = common2a4Mat;
             }
-            turret.transform.Find("turret common parts").GetComponent<MeshRenderer>().material = common2a4Mat;            
+            turret.transform.Find("turret common parts").GetComponent<MeshRenderer>().material = common2a4Mat;
             turret.transform.Find("blowoff panel").GetComponent<MeshRenderer>().material = common2a4Mat;
 
             GameObject baskets = GameObject.Instantiate(bustle_baskets, turret);
@@ -213,12 +216,12 @@ namespace CanadianLeopards
             RendererMaterial baskets_rm = new RendererMaterial { Renderer = baskets.GetComponent<MeshRenderer>() };
 
             GameObject turret_armours = turret.GetComponent<LateFollowTarget>().LateFollowers[0].transform.Find("LEO2_armour_turret").gameObject;
-            GameObject basketArmourContainer = GameObject.Instantiate(basket_colliders, turret_armours.transform);            
+            GameObject basketArmourContainer = GameObject.Instantiate(basket_colliders, turret_armours.transform);
             GameObject basketArmour = basketArmourContainer.transform.Find("default").gameObject;
             basketArmour.tag = "Penetrable";
             basketArmour.gameObject.layer = 8;
-            basketArmourContainer.transform.localPosition = new Vector3(0f, 0.1f, 0.57f); 
-            MeshCollider basketCollider = basketArmour.AddComponent<MeshCollider>();            
+            basketArmourContainer.transform.localPosition = new Vector3(0f, 0.1f, 0.57f);
+            MeshCollider basketCollider = basketArmour.AddComponent<MeshCollider>();
             basketCollider.enabled = false;
             UniformArmor basket_ua = basketArmour.AddComponent<UniformArmor>();
             basket_ua._name = "turret bustle basket";
@@ -237,13 +240,19 @@ namespace CanadianLeopards
             if (vehicle.UniqueName != "LEO2") cross_mat.SetVector("_background", new Vector4(-1.5f, -1.5f, -1.5f, 1f));
             markings.transform.Find("cross-big").gameObject.SetActive(false);
             markings.transform.Find("cross-big-late").gameObject.SetActive(false);
-            markings.transform.Find("cross-small").gameObject.SetActive(false);            
+            markings.transform.Find("cross-small").gameObject.SetActive(false);
 
             GameObject maple_left = new GameObject("Mapleleaf_left");
             maple_left.transform.parent = markings.transform;
             maple_left.transform.position = markings.transform.position;
-            if (vehicle.UniqueName == "LEO2") { Utilities.NewQuad(maple_left, cross_mat, maple); }
-            else { Utilities.NewQuad(maple_left, cross_mat, maple_black); }
+            Texture2D maple_tex;
+            if (CanadianLeopardsClass.snow) maple_tex = maple_snow; 
+            else 
+            { 
+                if (vehicle.UniqueName == "LEO2") { maple_tex = maple; }
+                else { maple_tex = maple_black; } 
+            }
+            Utilities.NewQuad(maple_left, cross_mat, maple_tex);
             maple_left.transform.localScale = new Vector3(0.165f, 0.165f, 0.165f);
             maple_left.transform.localPosition = new Vector3(-1.23f, 2.175f, 0.16f);
             maple_left.transform.localRotation = Quaternion.Euler(new Vector3(0f, 0f, 90f));
@@ -252,8 +261,7 @@ namespace CanadianLeopards
             GameObject maple_right = new GameObject("Mapleleaf_right");
             maple_right.transform.parent = markings.transform;
             maple_right.transform.position = markings.transform.position;
-            if (vehicle.UniqueName == "LEO2") { Utilities.NewQuad(maple_right, cross_mat, maple); }
-            else { Utilities.NewQuad(maple_right, cross_mat, maple_black); }
+            Utilities.NewQuad(maple_right, cross_mat, maple_tex);
             maple_right.transform.localScale = new Vector3(0.165f, 0.165f, 0.165f);
             maple_right.transform.localPosition = new Vector3(1.33f, 2.1f, 0.1f);
             maple_right.transform.localRotation = Quaternion.Euler(new Vector3(0f, 180f, 90f));
@@ -313,12 +321,21 @@ namespace CanadianLeopards
             turret_numbers.RefreshDecals();
 
             GameObject numbers = vehicle_go.transform.Find("leo2_rig/hull/turret/LEO2_markings/numbers").gameObject;
-            if ((vehicle.UniqueName == "LEO2" && CanadianLeopardsClass.decals_outlined.Value) || 
-                (vehicle.UniqueName != "LEO2" && CanadianLeopardsClass.leo2a4_callsigns.Value == 1)) 
-                { numbers.GetComponent<MeshRenderer>().material.mainTexture = callsigns; }
-            else { 
-                numbers.GetComponent<MeshRenderer>().material.mainTexture = callsigns_black;
+            if (CanadianLeopardsClass.snow)
+            {
+                numbers.GetComponent<MeshRenderer>().material.mainTexture = callsigns_snow;
                 numbers.GetComponent<MeshRenderer>().material.SetVector("_Color", new Vector4(1f, 1f, 1f, 1f));
+            }
+            else
+            {
+                if ((vehicle.UniqueName == "LEO2" && CanadianLeopardsClass.decals_outlined.Value) ||
+                    (vehicle.UniqueName != "LEO2" && CanadianLeopardsClass.leo2a4_callsigns.Value == 1))
+                { numbers.GetComponent<MeshRenderer>().material.mainTexture = callsigns; }
+                else
+                {
+                    numbers.GetComponent<MeshRenderer>().material.mainTexture = callsigns_black;
+                    numbers.GetComponent<MeshRenderer>().material.SetVector("_Color", new Vector4(1f, 1f, 1f, 1f));
+                }
             }
 
             cfr_numbers._allValues[0] = 8; //CFR numbers for Leo2 hulls are 85-72XXX to 85-73XXX
@@ -429,9 +446,15 @@ namespace CanadianLeopards
                 GameObject chevron_tleft = new GameObject("chevron_turret_left");
                 chevron_tleft.transform.parent = markings;
                 chevron_tleft.transform.position = markings.position;
-                if (CanadianLeopardsClass.leo2a4_camo.Value == 2 && common2a4Mat.GetFloat("_CamoAmount") > 0.5f) {
-                    Utilities.NewQuad(chevron_tleft, chevMat, chevron_black); }
-                else { Utilities.NewQuad(chevron_tleft, chevMat, chevron); }
+
+                Texture2D chevron_turret;
+                if (CanadianLeopardsClass.snow && CanadianLeopardsClass.leo2a4_chevrons.Value == 2) chevron_turret = chevron_snow;
+                else {
+                    if (CanadianLeopardsClass.leo2a4_camo.Value == 2 && common2a4Mat.GetFloat("_CamoAmount") > 0.5f)
+                         chevron_turret = chevron_black;
+                    else chevron_turret = chevron; }
+
+                Utilities.NewQuad(chevron_tleft, chevMat, chevron_turret);
                 chevron_tleft.transform.localScale = new Vector3(0.25f, 0.25f, 0.18f);
                 chevron_tleft.transform.localPosition = new Vector3(-1.23f, 1.82f, 0.55f);
                 chevron_tleft.transform.localRotation = Quaternion.Euler(new Vector3(270f, 90f, 0f));                
@@ -439,9 +462,7 @@ namespace CanadianLeopards
                 GameObject chevron_tright = new GameObject("chevron_turret_right");
                 chevron_tright.transform.parent = markings;
                 chevron_tright.transform.position = markings.position;
-                if (CanadianLeopardsClass.leo2a4_camo.Value == 2 && common2a4Mat.GetFloat("_CamoAmount") > 0.5f) {
-                    Utilities.NewQuad(chevron_tright, chevMat, chevron_black); }
-                else { Utilities.NewQuad(chevron_tright, chevMat, chevron); }
+                Utilities.NewQuad(chevron_tright, chevMat, chevron_turret);
                 chevron_tright.transform.localScale = new Vector3(0.25f, 0.25f, 0.18f);
                 chevron_tright.transform.localPosition = new Vector3(1.32f, 1.85f, 0.4f);
                 chevron_tright.transform.localRotation = Quaternion.Euler(new Vector3(270f, 270f, 0f));
