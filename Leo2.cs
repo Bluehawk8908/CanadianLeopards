@@ -375,10 +375,11 @@ namespace CanadianLeopards
                 newNet.transform.localPosition = new Vector3(0f, -1.42f, -0.3f);
                 newNet.transform.localRotation = Quaternion.Euler(new Vector3(0f, 0f, 0f));
                 turret_net.SetActive(false);
-                RendererMaterial newNet_flutter = new RendererMaterial();
-                newNet_flutter.Renderer = newNet.transform.Find("default").GetComponent<MeshRenderer>();
+                RendererMaterial newNet_rm = new RendererMaterial();
+                newNet_rm.Renderer = newNet.transform.Find("default").GetComponent<MeshRenderer>();
                 FlutterController flutCon = vehicle_go.transform.Find("LEO2_camo").GetComponent<FlutterController>();
-                flutCon._flutterRendererMaterials.Add(newNet_flutter);
+                flutCon._flutterRendererMaterials.Add(newNet_rm);
+                flammables._scorchRendererMaterials.Add(newNet_rm);
                 Transform[] transList = new Transform[5];
                 for (int i = 0; i < 4; i++) { transList[i] = flutCon._flutterRenderersParents[i]; }
                 transList[4] = newNet.transform.Find("default");
