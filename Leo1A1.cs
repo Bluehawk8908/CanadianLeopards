@@ -86,6 +86,8 @@ namespace CanadianLeopards
             fcs.ComputerNeedsPower = true;
             fcs.RecordTraverseRateBuffer = true;
             fcs._useSeparateLead = true;
+            fcs.DefaultRange = 1000f;
+            fcs._currentRange = 1000f;
             fcs._originalRangeLimits = new Vector2(400f, 9990f);
             UsableOptic dayOptic = fcs.MainOptic;
             dayOptic.ForceHorizontalReticleAlign = true;
